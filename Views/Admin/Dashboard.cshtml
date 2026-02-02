@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+<ul>
+    <li><a asp-controller="Products" asp-action="Index">Manage Products</a></li>
+    <li><a asp-controller="Orders" asp-action="Index">Manage Orders</a></li>
+    <li><a asp-controller="Messages" asp-action="Index">Chat with Users</a></li>
+    <!-- Thêm stats nếu cần, ví dụ số users: @ViewBag.UserCount -->
+</ul>

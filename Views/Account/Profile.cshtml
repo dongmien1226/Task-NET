@@ -1,0 +1,25 @@
+﻿@model ApplicationUser
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h1>Profile</h1>
+
+<p>Email: @Model.Email</p>
+@if (!string.IsNullOrEmpty(Model.AvatarUrl))
+{
+    <img src="@Model.AvatarUrl" alt="Avatar" class="img-thumbnail" style="max-width:200px;" />
+}
+else
+{
+    <p>No avatar uploaded.</p>
+}
+
+<form asp-action="UploadAvatar" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="avatar">Upload Avatar</label>
+        <input type="file" name="avatar" class="form-control-file" />
+    </div>
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
