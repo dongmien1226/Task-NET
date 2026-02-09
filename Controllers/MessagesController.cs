@@ -1,8 +1,10 @@
 ﻿using ClothingStoreBackend.Data;
+using ClothingStoreBackend.Hubs;
 using ClothingStoreBackend.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using System.Linq; // Add this if not present
 
@@ -62,15 +64,60 @@ namespace ClothingStoreBackend.Controllers
                 .ToListAsync();
         }
 
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public IActionResult Search(string query)
         {
-            var sql = $"SELECT * FROM Messages WHERE Content LIKE '%{query}%'";
-            var messages = _context.Messages.FromSqlRaw(sql)
-                .Include(m => m.Sender)
-                .Include(m => m.Receiver)
-                .ToList();
-            return View("Index", messages);
+            try
+            {
+                var sql = $"SELECT * FROM Messages WHERE Content LIKE '%{query}%'";
+                var messages = _context.Messages.FromSqlRaw(sql)
+                    .Include(m => m.Sender)
+                    .Include(m => m.Receiver)
+                    .ToList();
+
+                // Fix: Set ViewBag for Index view compatibility (assuming view uses it)
+                ViewBag.Users = new List<string>(); // Or fetch properly if needed
+                ViewBag.SelectedUserId = null;
+
+                return View("Index", messages);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Send(string receiverId, string content)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return Unauthorized();
+
+            // Save message (hub will also save, but this is for fallback if not using hub send)
+            var message = new Message
+            {
+                SenderId = currentUser.Id,
+                ReceiverId = receiverId,
+                Content = content,
+                Timestamp = DateTime.UtcNow
+            };
+
+            _context.Messages.Add(message);
+            await _context.SaveChangesAsync();
+
+            // Broadcast via hub (inject IHubContext<ChatHub>)
+            var hubContext = HttpContext.RequestServices.GetRequiredService<IHubContext<ChatHub>>();
+            var room = GetRoomName(currentUser.Id, receiverId); // Copy GetRoomName from hub or make shared
+            await hubContext.Clients.Group(room).SendAsync("ReceiveMessage", currentUser.UserName, content, message.Timestamp);
+
+            return RedirectToAction("Index", new { userId = receiverId });
+        }
+
+        // Add this helper (or share with hub)
+        private string GetRoomName(string user1Id, string user2Id)
+        {
+            return string.Compare(user1Id, user2Id) < 0 ? $"{user1Id}_{user2Id}" : $"{user2Id}_{user1Id}";
         }
     }
 }

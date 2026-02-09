@@ -67,6 +67,7 @@ namespace ClothingStoreBackend.Controllers
             var order = new Order
             {
                 UserId = user.Id,
+                OrderDate = DateTime.UtcNow, // Fix: Set required OrderDate
                 ShippingAddress = shippingAddress,
                 TotalAmount = 0
             };

@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "F:\\web\\.NET\\ClothingStoreBackend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|f:\\web\\.net\\clothingstorebackend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|f:\\web\\.net\\clothingstorebackend\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|solutionrelative:controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|f:\\web\\.net\\clothingstorebackend\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|f:\\web\\.net\\clothingstorebackend\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84CC0156-5FEF-499C-5221-E97155F10EBB}|ClothingStoreBackend.csproj|solutionrelative:controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +18,44 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:4:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "F:\\web\\.NET\\ClothingStoreBackend\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
-              "ToolTip": "F:\\web\\.NET\\ClothingStoreBackend\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Controllers\\AccountController.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAAwBYAAAAQAAAAAAAAAA==",
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "F:\\web\\.NET\\ClothingStoreBackend\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductsController.cs",
+              "ToolTip": "F:\\web\\.NET\\ClothingStoreBackend\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAIgAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-02T06:16:00.675Z",
+              "WhenOpened": "2026-02-08T08:59:11.088Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "F:\\web\\.NET\\ClothingStoreBackend\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "F:\\web\\.NET\\ClothingStoreBackend\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAApwDEAAAARAAAAAAAAAA==",
+              "Title": "MessagesController.cs",
+              "DocumentMoniker": "F:\\web\\.NET\\ClothingStoreBackend\\Controllers\\MessagesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MessagesController.cs",
+              "ToolTip": "F:\\web\\.NET\\ClothingStoreBackend\\Controllers\\MessagesController.cs",
+              "RelativeToolTip": "Controllers\\MessagesController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAgwEQAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-02T06:12:35.28Z",
+              "WhenOpened": "2026-02-08T08:57:14.173Z",
               "EditorCaption": ""
             }
           ]

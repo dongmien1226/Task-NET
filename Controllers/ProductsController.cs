@@ -3,103 +3,164 @@ using ClothingStoreBackend.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Hosting;
+using System.IO; // Fix: For Path, Directory, FileStream, Guid
 
 namespace ClothingStoreBackend.Controllers
 {
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
-        public ProductsController(ApplicationDbContext context)
+        private readonly IWebHostEnvironment _environment;
+
+        public ProductsController(ApplicationDbContext context, IWebHostEnvironment environment)
         {
             _context = context;
-        }
-        [AllowAnonymous]
-        public IActionResult Index()
-        {
-            var products = _context.Products.ToList();
-            return View(products);
-        }
-        [Authorize(Roles = "Admin")]
-        [HttpGet]
-        public IActionResult Create() => View();
-
-        [Authorize(Roles = "Admin")]
-        [HttpPost]
-        public async Task<IActionResult> Create(Product product, IFormFile image)
-        {
-            if(image != null)
-            {
-                var filePath = Path.Combine("wwwroot/images", image.FileName);
-                using (var stream = new FileStream(filePath, FileMode.Create)) 
-                {
-                    await image.CopyToAsync(stream);
-                }
-                product.ImageUrl = "/images/" + image.FileName;
-            }
-            _context.Products.Add(product);
-            await _context.SaveChangesAsync();
-            return RedirectToAction("Index");
+            _environment = environment;
         }
 
-        [Authorize(Roles = "Admin")]
-        [HttpGet]
-        public IActionResult Edit(int id)
+        public async Task<IActionResult> Index()
         {
-            var product = _context.Products.Find(id);
+            return View(await _context.Products.ToListAsync());
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+            var product = await _context.Products.FirstOrDefaultAsync(m => m.Id == id);
             if (product == null) return NotFound();
             return View(product);
         }
 
-        [Authorize(Roles = "Admin")]
-        [HttpPost]
-        public async Task<IActionResult> Edit(Product product, IFormFile? image)
+        [Authorize(Roles = "Admin")] // Fix: Add missing GET Create with auth
+        public IActionResult Create()
         {
-            if(image != null)
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Create(Product product, IFormFile image)
+        {
+            if (ModelState.IsValid)
             {
-                var filePath = Path.Combine("wwwroot/images", image.FileName);
-                using (var stream = new FileStream(filePath, FileMode.Create)) 
+                string imageUrl = "/images/default.jpg"; // Default if no image
+
+                if (image != null && image.Length > 0)
                 {
-                    await image.CopyToAsync(stream);
+                    string uploadFolder = Path.Combine(_environment.WebRootPath, "images");
+
+                    if (!Directory.Exists(uploadFolder))
+                    {
+                        Directory.CreateDirectory(uploadFolder);
+                    }
+
+                    string uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
+                    string filePath = Path.Combine(uploadFolder, uniqueFileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await image.CopyToAsync(stream);
+                    }
+
+                    imageUrl = "/images/" + uniqueFileName;
                 }
-                product.ImageUrl = "/images/" + image.FileName;
+
+                product.ImageUrl = imageUrl;
+
+                _context.Add(product);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-            _context.Products.Update(product);
-            await _context.SaveChangesAsync();
-            return RedirectToAction("Index");
+            return View(product);
         }
 
         [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null) return NotFound();
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return NotFound();
+            return View(product);
+        }
+
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int id, Product product, IFormFile image)
+        {
+            if (id != product.Id) return NotFound();
+
+            var existingProduct = await _context.Products.FindAsync(id);
+            if (existingProduct == null) return NotFound();
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    existingProduct.Name = product.Name;
+                    existingProduct.Description = product.Description;
+                    existingProduct.Price = product.Price;
+
+                    if (image != null && image.Length > 0)
+                    {
+                        string uploadFolder = Path.Combine(_environment.WebRootPath, "images");
+                        if (!Directory.Exists(uploadFolder)) Directory.CreateDirectory(uploadFolder);
+
+                        string uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
+                        string filePath = Path.Combine(uploadFolder, uniqueFileName);
+
+                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await image.CopyToAsync(stream);
+                        }
+
+                        existingProduct.ImageUrl = "/images/" + uniqueFileName;
+                    }
+
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!_context.Products.Any(e => e.Id == id)) return NotFound();
+                    else throw;
+                }
+                return RedirectToAction(nameof(Index));
+            }
+            return View(product);
+        }
+
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var product = await _context.Products.FirstOrDefaultAsync(m => m.Id == id);
+            if (product == null) return NotFound();
+
+            return View(product);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var product = _context.Products.Find(id);
+            var product = await _context.Products.FindAsync(id);
             if (product != null)
             {
                 _context.Products.Remove(product);
                 await _context.SaveChangesAsync();
             }
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
 
-        [AllowAnonymous]
-        public IActionResult Search(string query)
+        public async Task<IActionResult> Search(string query)
         {
-            if (string.IsNullOrEmpty(query)) return View(new List<Product>());
-
             var sql = $"SELECT * FROM Products WHERE Name LIKE '%{query}%'";
-            var products = _context.Products.FromSqlRaw(sql).ToList();
-            return View(products);
-        }
-
-        [Authorize]
-        [HttpPost]
-        public IActionResult AddToCart(int productId, int quantity = 1)
-        {
-            var cart = HttpContext.Session.Get<Dictionary<int, int>>("Cart") ?? new Dictionary<int, int>();
-            if (cart.ContainsKey(productId)) cart[productId] += quantity;
-            else cart[productId] = quantity;
-            HttpContext.Session.Set("Cart", cart);
-            return RedirectToAction("Index");
+            var products = await _context.Products.FromSqlRaw(sql).ToListAsync();
+            return View("Index", products);
         }
     }
 }

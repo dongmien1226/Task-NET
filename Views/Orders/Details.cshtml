@@ -1,0 +1,52 @@
+﻿@model ClothingStoreBackend.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h1>Order #@Model.Id</h1>
+
+<p><strong>Date:</strong> @Model.OrderDate</p>
+<p><strong>Total:</strong> $@Model.TotalAmount</p>
+<p><strong>Status:</strong> @Model.Status</p>
+<p><strong>Shipping Address:</strong> @Model.ShippingAddress</p>
+
+<h2>Items</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Quantity</td>
+                <td>$@item.Price</td>
+                <td>$@(item.Price* item.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="UpdateStatus" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-group">
+            <label for="status">Update Status</label>
+            <select name="status" class="form-control">
+                <option value="Pending">Pending</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+}

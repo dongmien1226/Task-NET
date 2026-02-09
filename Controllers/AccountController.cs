@@ -1,119 +1,100 @@
-﻿using ClothingStoreBackend.Models;
-using ClothingStoreBackend.Services;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using ClothingStoreBackend.Models;
 
 namespace ClothingStoreBackend.Controllers
 {
-    [AllowAnonymous]
+    [AllowAnonymous] // Allow anyone to access Login/Register
     public class AccountController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly EmailService _emailService;
-        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, EmailService emailService)
+
+        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
-            _emailService = emailService;
         }
 
-        // Login
+        // --- LOGIN ---
         [HttpGet]
-        public IActionResult Login() => View();
+        public IActionResult Login()
+        {
+            if (User.Identity.IsAuthenticated) return RedirectToAction("Index", "Home");
+            return View();
+        }
 
         [HttpPost]
         public async Task<IActionResult> Login(string email, string password)
         {
+            // 1. Attempt to sign in
             var result = await _signInManager.PasswordSignInAsync(email, password, false, false);
-            if (result.Succeeded) return RedirectToAction("Index", "Home");
-            ModelState.AddModelError("", "Invalid login");
+
+            if (result.Succeeded)
+            {
+                // 2. Success: Go to Home Page
+                return RedirectToAction("Index", "Home");
+            }
+
+            // 3. Failure: Show error
+            ModelState.AddModelError("", "Invalid login attempt. Please check your email and password.");
             return View();
         }
 
-        // Register
+        // --- REGISTER ---
         [HttpGet]
-        public IActionResult Register() => View();
+        public IActionResult Register()
+        {
+            if (User.Identity.IsAuthenticated) return RedirectToAction("Index", "Home");
+            return View();
+        }
 
         [HttpPost]
         public async Task<IActionResult> Register(string email, string password)
         {
+            // 1. Create the user object
             var user = new ApplicationUser { UserName = email, Email = email };
+
+            // 2. Try to save to database
             var result = await _userManager.CreateAsync(user, password);
+
             if (result.Succeeded)
             {
+                // 3. Assign Default Role "User"
                 await _userManager.AddToRoleAsync(user, "User");
-                await _signInManager.SignInAsync(user, false);
+
+                // 4. Sign them in immediately
+                await _signInManager.SignInAsync(user, isPersistent: false);
+
+                TempData["SuccessMessage"] = "Registration successful! Welcome.";
                 return RedirectToAction("Index", "Home");
             }
-            return View();
-        }
 
-        //Forgot Password
-        [HttpGet]
-        public IActionResult ForgotPassword() => View();
-        [HttpPost]
-        public async Task<IActionResult> ForgotPassword(string email)
-        {
-            var user = await _userManager.FindByEmailAsync(email);
-            if (user != null)
+            // 5. If failure, show errors (e.g., "Password too weak")
+            foreach (var error in result.Errors)
             {
-                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                var callbackUrl = Url.Action("ResetPassword", "Account", new { token, email = user.Email }, Request.Scheme);
-                await _emailService.SendEmailAsync(user.Email, "Password Reset", $"Reset your password using this link: {callbackUrl}");
+                ModelState.AddModelError("", error.Description);
             }
             return View();
         }
 
-        [HttpGet]
-        public IActionResult ResetPassword(string token, string email) => View(new { Token = token, Email = email });
-
-        [HttpPost]
-        public async Task<IActionResult> ResetPassword(string token, string email, string password)
+        // --- LOGOUT ---
+        [Authorize] // Only logged-in users can logout
+        public async Task<IActionResult> Logout()
         {
-            var user = await _userManager.FindByEmailAsync(email);
-            if (user != null)
-            {
-                var result = await _userManager.ResetPasswordAsync(user, token, password);
-                if (result.Succeeded) return RedirectToAction("Login");
-            }
-            return View();
+            await _signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
         }
 
-        // Profile
+        // --- PROFILE ---
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> Profile()
         {
             var user = await _userManager.GetUserAsync(User);
+            if (user == null) return RedirectToAction("Login");
             return View(user);
-        }
-
-        [Authorize]
-        [HttpPost]
-        public async Task<IActionResult> UploadAvatar(IFormFile avatar)
-        {
-            if (avatar != null)
-            {
-                var filePath = Path.Combine("wwwroot/avatars", avatar.FileName);
-                using (var stream = new FileStream(filePath, FileMode.Create))
-                {
-                    await avatar.CopyToAsync(stream);
-                }
-                var user = await _userManager.GetUserAsync(User);
-                user.AvatarUrl = "/avatars/" + avatar.FileName;
-                await _userManager.UpdateAsync(user);
-            }
-            return RedirectToAction("Profile");
-        }
-
-        // Logout
-        [Authorize]
-        public async Task<IActionResult> Logout()
-        {
-            await _signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Home");
         }
     }
 }

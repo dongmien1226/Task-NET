@@ -1,4 +1,4 @@
-﻿@model Product
+﻿@model ClothingStoreBackend.Models.Product
 
 @{
     ViewData["Title"] = "Edit Product";
@@ -7,28 +7,42 @@
 <h1>Edit Product</h1>
 
 <form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <input type="hidden" asp-for="Id" />
+    <!-- Same fields as Create -->
     <div class="form-group">
-        <label asp-for="Name"></label>
+        <label asp-for="Name" class="control-label"></label>
         <input asp-for="Name" class="form-control" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
     <div class="form-group">
-        <label asp-for="Price"></label>
+        <label asp-for="Price" class="control-label"></label>
         <input asp-for="Price" class="form-control" />
         <span asp-validation-for="Price" class="text-danger"></span>
     </div>
     <div class="form-group">
-        <label asp-for="Description"></label>
+        <label asp-for="Description" class="control-label"></label>
         <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
     </div>
     <div class="form-group">
-        <label for="image">New Image (optional)</label>
-        <input type="file" name="image" class="form-control-file" />
+        <label>Current Image</label>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="Current Image" style="width: 200px;" />
+        }
+        <label for="image">Upload New Image</label>
+        <input type="file" name="image" class="form-control" />
     </div>
-    @if (!string.IsNullOrEmpty(Model.ImageUrl))
-    {
-        <img src="@Model.ImageUrl" alt="Current Image" class="img-thumbnail" style="max-width:200px;" />
-    }
-    <button type="submit" class="btn btn-primary">Save</button>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
 </form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

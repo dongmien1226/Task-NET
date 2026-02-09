@@ -1,16 +1,32 @@
+﻿using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using ClothingStoreBackend.Models;
-using Microsoft.AspNetCore.Mvc;
+using ClothingStoreBackend.Data; // Để ApplicationDbContext
+using Microsoft.EntityFrameworkCore; // Để ToListAsync
 
 namespace ClothingStoreBackend.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
         {
-            return View();
+            _context = context;
         }
 
+        public async Task<IActionResult> Index()
+        {
+            // Fetch some products (top 6 mới nhất)
+            var products = await _context.Products
+                .OrderByDescending(p => p.Id) // Mới nhất trên cùng
+                .Take(6) // Chỉ lấy 6
+                .ToListAsync();
+
+            return View(products); // Pass list đến View
+        }
+
+        // Các action khác giữ nguyên
         public IActionResult Privacy()
         {
             return View();

@@ -1,5 +1,8 @@
+wwwroot\avatars\385f3731-da0b-4484-8658-242e102e8833.jpg
+wwwroot\avatars\c3edb9ec-7dd3-42dc-8767-eea59a2f441c.jpg
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\cookie.jpg
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "rHNJVybsdpE=",
+  "dgSpecHash": "uvXEFujKin4=",
   "success": true,
   "projectFilePath": "F:\\web\\.NET\\ClothingStoreBackend\\ClothingStoreBackend.csproj",
   "expectedPackageFiles": [
@@ -9,10 +9,8 @@
     "C:\\Users\\PC\\.nuget\\packages\\bouncycastle.cryptography\\2.6.1\\bouncycastle.cryptography.2.6.1.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\mailkit\\4.14.1\\mailkit.4.14.1.nupkg.sha512",
-    "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.http\\2.3.9\\microsoft.aspnetcore.http.2.3.9.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.http.connections.client\\10.0.2\\microsoft.aspnetcore.http.connections.client.10.0.2.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.2\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.2.nupkg.sha512",
-    "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.signalr\\1.2.9\\microsoft.aspnetcore.signalr.1.2.9.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.signalr.client\\10.0.2\\microsoft.aspnetcore.signalr.client.10.0.2.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.signalr.client.core\\10.0.2\\microsoft.aspnetcore.signalr.client.core.10.0.2.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
@@ -61,30 +59,5 @@
     "C:\\Users\\PC\\.nuget\\packages\\system.security.cryptography.pkcs\\9.0.4\\system.security.cryptography.pkcs.9.0.4.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.4\\system.security.cryptography.protecteddata.9.0.4.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1510",
-      "level": "Warning",
-      "message": "PackageReference Microsoft.AspNetCore.SignalR will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
-      "projectPath": "F:\\web\\.NET\\ClothingStoreBackend\\ClothingStoreBackend.csproj",
-      "warningLevel": 1,
-      "filePath": "F:\\web\\.NET\\ClothingStoreBackend\\ClothingStoreBackend.csproj",
-      "libraryId": "Microsoft.AspNetCore.SignalR",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    },
-    {
-      "code": "NU1510",
-      "level": "Warning",
-      "message": "PackageReference Microsoft.AspNetCore.Http will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
-      "projectPath": "F:\\web\\.NET\\ClothingStoreBackend\\ClothingStoreBackend.csproj",
-      "warningLevel": 1,
-      "filePath": "F:\\web\\.NET\\ClothingStoreBackend\\ClothingStoreBackend.csproj",
-      "libraryId": "Microsoft.AspNetCore.Http",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    }
-  ]
+  "logs": []
 }

@@ -1,31 +1,37 @@
-html {
-  font-size: 14px;
+/* --- Sakura (Cherry Blossom) Effect --- */
+.sakura {
+    position: fixed;
+    top: -10%;
+    /* Ensure z-index is very high so it sits on top of everything */
+    z-index: 9999 !important;
+    pointer-events: none;
+    background: #ffb7b2; /* Made it slightly darker pink for better visibility */
+    border-radius: 100% 0 100% 0;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+@keyframes fall {
+    0% {
+        top: -10%;
+    }
+
+    100% {
+        top: 110%;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
+@keyframes sway {
+    0% {
+        transform: translateX(0px) rotate(0deg);
+    }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
+    50% {
+        transform: translateX(50px) rotate(45deg);
+    }
 
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    100% {
+        transform: translateX(0px) rotate(0deg);
+    }
 }

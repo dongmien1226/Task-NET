@@ -12,7 +12,10 @@ F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Azure.Identity.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Humanizer.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\MailKit.dll
+F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
+F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
 F:\web\.NET\ClothingStoreBackend\bin\Debug\net10.0\Microsoft.Build.Framework.dll
@@ -145,13 +148,14 @@ F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\ClothingStoreBackend.csproj.C
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\ClothingStoreBackend.MvcApplicationPartsAssemblyInfo.cache
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\ClothingStoreBackend.RazorAssemblyInfo.cache
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\ClothingStoreBackend.RazorAssemblyInfo.cs
+F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\ClothingStoreBackend.sourcelink.json
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\rjimswa.dswa.cache.json
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\scopedcss\bundle\ClothingStoreBackend.styles.css
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\scopedcss\projectbundle\ClothingStoreBackend.bundle.scp.css
-F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\compressed\nwe46vyjiv-{0}-b9sayid5wm-b9sayid5wm.gz
+F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\compressed\nwe46vyjiv-{0}-u33tbwnzy7-u33tbwnzy7.gz
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\compressed\dcf61xwtjw-{0}-61n19gt1b8-61n19gt1b8.gz
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\compressed\fqw59pef9a-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 F:\web\.NET\ClothingStoreBackend\obj\Debug\net10.0\compressed\f5l120jj35-{0}-bqjiyaj88i-bqjiyaj88i.gz
