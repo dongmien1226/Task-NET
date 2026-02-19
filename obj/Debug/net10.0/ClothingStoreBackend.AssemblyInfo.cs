@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClothingStoreBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77fc349735d983097c7219103bb3f97a22d875fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2dc78c2ce0dc5e3c6afcf309315eaef4500294ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClothingStoreBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClothingStoreBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

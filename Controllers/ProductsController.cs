@@ -56,15 +56,15 @@ namespace ClothingStoreBackend.Controllers
                         Directory.CreateDirectory(uploadFolder);
                     }
 
-                    string uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
-                    string filePath = Path.Combine(uploadFolder, uniqueFileName);
+                    string fileName = image.FileName;
+                    string filePath = Path.Combine(uploadFolder, fileName);
 
                     using (var stream = new FileStream(filePath, FileMode.Create))
                     {
                         await image.CopyToAsync(stream);
                     }
 
-                    imageUrl = "/images/" + uniqueFileName;
+                    imageUrl = "/images/" + fileName;
                 }
 
                 product.ImageUrl = imageUrl;
@@ -161,6 +161,51 @@ namespace ClothingStoreBackend.Controllers
             var sql = $"SELECT * FROM Products WHERE Name LIKE '%{query}%'";
             var products = await _context.Products.FromSqlRaw(sql).ToListAsync();
             return View("Index", products);
+        }
+
+        [AllowAnonymous]
+        public IActionResult ViewProductFile(int id, string filePath)
+        {
+            var product = _context.Products.Find(id);
+            if (product == null) return NotFound();
+            try
+            {
+                string content;
+                if (filePath.StartsWith("http://") || filePath.StartsWith("https://"))
+                {
+                    using (var client = new HttpClient())
+                    {
+                        content = client.GetStringAsync(filePath).Result;
+                    }
+                } else
+                {
+                    content = System.IO.File.ReadAllText(filePath);
+                }
+                ViewBag.ProductFileContent = content;
+                return View("Details", product);
+            } 
+            catch (Exception ex)
+            {
+                return Content("Error viewing file: " + ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ImportProductsXml(IFormFile xmlFile)
+        {
+            if (xmlFile == null) return BadRequest();
+
+            using (var stream = xmlFile.OpenReadStream())
+            {
+                var doc = new System.Xml.XmlDocument();
+                doc.Load(stream);
+                var name = doc.SelectSingleNode("//product/name")?.InnerText;
+                var product = new Product { Name = name };
+                _context.Products.Add(product);
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction("Index");
         }
     }
 }

@@ -11,6 +11,11 @@
     <p><strong>Username:</strong> @Model.UserName</p>
     @if (!string.IsNullOrEmpty(Model.AvatarUrl))
     {
-        <img src="@Model.AvatarUrl" alt="Avatar" style="width: 100px;" />
+        <img src="@Model.AvatarUrl" alt="Avatar" style="width: 400px; height: 400px" />
     }
+    <form asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+        <label for="avatar">Upload Avatar:</label>
+        <input type="file" name="avatar" />
+        <button type="submit">Upload</button>
+    </form>
 </div>

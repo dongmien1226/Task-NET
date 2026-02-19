@@ -10,11 +10,13 @@ namespace ClothingStoreBackend.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IWebHostEnvironment _environment;
 
-        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IWebHostEnvironment environment)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _environment = environment;
         }
 
         // --- LOGIN ---
@@ -95,6 +97,31 @@ namespace ClothingStoreBackend.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return RedirectToAction("Login");
             return View(user);
+        }
+
+        [Authorize]
+        [HttpPost]
+        public async Task<IActionResult> UpdateProfile(IFormFile avatar)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return RedirectToAction("Login");
+
+            if (avatar != null)
+            {
+                string uploadFolder = Path.Combine(_environment.WebRootPath, "avatars");
+                string fileName = avatar.FileName;
+                string filePath = Path.Combine(uploadFolder, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await avatar.CopyToAsync(stream);
+                }
+
+                user.AvatarUrl = "/avatars" + fileName;
+                await _userManager.UpdateAsync(user);
+            }
+            TempData["Success"] = "Profile updated!";
+            return RedirectToAction("Profile");
         }
     }
 }
